@@ -4,7 +4,7 @@
   const course = all.find((c) => c.id === id) || all[0];
   const done = Engine.Store.get("done:" + course.id, []);
   const current = course.lessons.findIndex((_, i) => !done.includes(i));
-  document.body.insertAdjacentHTML("afterbegin", `<nav class="nav"><a href="home.html">← Home</a><a href="../index.html">Templates</a></nav>
+  document.body.insertAdjacentHTML("afterbegin", `<nav class="nav"><a href="home.html">← Home</a><a href="../index.html">Java topics</a></nav>
     <main class="page enter" style="--accent:${course.subject.color}">
       <section class="hero"><div class="preview">${Art[course.art]}</div><h1>${UI.esc(course.title)}</h1><p class="muted">${UI.esc(course.subject.name)} · ${UI.esc(course.summary)} · ${course.lessons.length} lessons</p></section>
       <ol class="path">${course.lessons.map((name, i) => `<li style="--x:${[0, -60, 0, 60][i % 4]}px"><button type="button" class="node ${done.includes(i) ? "done" : i === current ? "current" : ""}" aria-pressed="false" data-i="${i}"><i>${done.includes(i) ? "✓" : i === current ? "★" : ""}</i>${UI.esc(name)}</button></li>`).join("")}</ol>

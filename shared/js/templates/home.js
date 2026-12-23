@@ -4,7 +4,7 @@
   const last = all.find((c) => c.id === Engine.Store.get("last", "")) ;
   const current = last && done(last).length < last.lessons.length ? last : all.find((c) => done(c).length < c.lessons.length) || all[0];
   const next = current.lessons.findIndex((_, i) => !done(current).includes(i));
-  document.body.insertAdjacentHTML("afterbegin", `<nav class="nav"><a href="home.html">⬢ Tinkerlume</a><a href="../index.html">Templates</a></nav>
+  document.body.insertAdjacentHTML("afterbegin", `<nav class="nav"><a href="home.html">⬢ Tinkerlume</a><a href="../index.html">Java topics</a></nav>
     <main class="page enter"><h1>What shall we do today?</h1>
       <section class="hero" style="--accent:${current.subject.color}"><p class="muted">${done(current).length ? "Continue learning" : "Start here"}</p>
         <div class="preview">${Art[current.art]}</div><h2>${UI.esc(current.title)}</h2>

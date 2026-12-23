@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tinkerlume templates</title>
+<title>Tinkerlume · Java</title>
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="shared/css/theme.css">
 <link rel="stylesheet" href="shared/css/components.css">
@@ -27,32 +27,18 @@
 <body>
 <main>
   <header><div class="tutor" data-state="idle"><div class="tutor-fig" id="fig"></div></div>
-    <div><h1>Tinkerlume</h1><p class="muted">Learning templates. Open any one on its own.</p></div></header>
+    <div><h1>Tinkerlume</h1><p class="muted">Java, one topic at a time.</p></div></header>
   <div class="grid enter" id="grid"></div>
 </main>
 <script src="shared/js/tutor.js"></script>
+<script src="data/catalog.js"></script>
 <script>
   document.getElementById("fig").innerHTML = Tutor.SVG;
-  const list = [
-    ["start", "▶ From the beginning", "Landing, tutor hello, questions"],
-    ["course.html?c=java", "▶ Java course", "Watch your code run"],
-    ["home", "▶ Start here", "Home, subjects, course path, lesson"],
-    ["lesson", "Full lesson", "Try, explain, skill check, review"],
-    ["welcome", "1. Welcome screen", "Preview, expand and choose a trail"],
-    ["tutor-intro", "2. Tutor introduction", "Meet Kiro through small tasks"],
-    ["onboarding", "3. Onboarding", "Goal, level and pace"],
-    ["multiple-choice", "4. Multiple choice", "Check, hint, retry and review"],
-    ["drag-and-drop", "5. Drag and drop", "Sort items into groups"],
-    ["match-pairs", "6. Match the pairs", "Join partners with lines"],
-    ["fill-blank", "7. Fill in the blank", "Word tiles or typing"],
-    ["true-false", "8. True or false", "Swipe or tap"],
-    ["arrange-order", "9. Arrange in order", "Watch your order play out"],
-    ["flashcards", "10. Flashcards", "Flip and repeat"],
-    ["scenario", "11. Scenario challenge", "Branching choices"],
-    ["spot-mistake", "12. Spot the mistake", "Find it, then fix it"],
-    ["knowledge-check", "13. Knowledge check", "Mixed, optionally timed"],
-  ];
-  document.getElementById("grid").innerHTML = list.map(([file, name, note]) => `<a class="tile" href="templates/${file.includes("?") ? file : file + ".html"}"><b>${name}</b><small>${note}</small></a>`).join("");
+  const course = CATALOG.flatMap((s) => s.courses).find((c) => c.id === "java");
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem("ilt:done:java")) || []; } catch { /* no saved progress */ }
+  document.getElementById("grid").innerHTML = course.lessons.map((name, i) =>
+    `<a class="tile" href="templates/lesson.html?c=java&l=${i}"><b>${i + 1}. ${name}</b><small>${done.includes(i) ? "✓ Completed" : "Start lesson"}</small></a>`).join("");
 </script>
 </body>
 </html>

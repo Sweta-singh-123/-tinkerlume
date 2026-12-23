@@ -15,6 +15,7 @@ Open `index.html` in a browser. No install or build step.
 All 13 templates are built, plus a start flow (`templates/home.html`) and a full lesson (`templates/lesson.html`).
 
 ## Java course
+`index.html` lists the Java topics; `templates.html` lists every reusable template.
 `templates/course.html?c=java` has 12 lessons (84 screens) in `data/java.js`. Screens that teach: explain,
 watch (code that runs), cards. Questions: run (predict or drag blocks), slider, choice, truefalse, blank,
 order, match, dragdrop, mistake. `shared/js/java-mini.js` runs the beginner Java shown in lessons; it is not
