@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinkerlume templates</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="shared/css/theme.css">
+<link rel="stylesheet" href="shared/css/components.css">
+<link rel="stylesheet" href="shared/css/animations.css">
+<link rel="stylesheet" href="shared/css/flow.css">
+<script src="shared/js/theme.js"></script>
+<style>
+  main{max-width:960px;margin:0 auto;padding:32px 20px 60px}
+  header{display:flex;gap:18px;align-items:center}
+  header .tutor{position:static;transform:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:24px}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:3px solid var(--line);border-radius:var(--radius);padding:18px;transition:transform .35s var(--spring),border-color .2s,box-shadow .3s}
+  a.tile:hover{transform:translateY(-6px);border-color:var(--action);box-shadow:var(--shadow)}
+  .tile b{display:block;font-size:1.1rem}
+  .tile small{color:var(--muted)}
+  .tile.soon{border-style:dashed;background:transparent;opacity:.65}
+</style>
+<link rel="stylesheet" href="shared/css/skin.css">
+<script src="assets/icons.js"></script>
+</head>
+<body>
+<main>
+  <header><div class="tutor" data-state="idle"><div class="tutor-fig" id="fig"></div></div>
+    <div><h1>Tinkerlume</h1><p class="muted">Learning templates. Open any one on its own.</p></div></header>
+  <div class="grid enter" id="grid"></div>
+</main>
+<script src="shared/js/tutor.js"></script>
+<script>
+  document.getElementById("fig").innerHTML = Tutor.SVG;
+  const list = [
+    ["start", "▶ From the beginning", "Landing, tutor hello, questions"],
+    ["course.html?c=java", "▶ Java course", "Watch your code run"],
+    ["home", "▶ Start here", "Home, subjects, course path, lesson"],
+    ["lesson", "Full lesson", "Try, explain, skill check, review"],
+    ["welcome", "1. Welcome screen", "Preview, expand and choose a trail"],
+    ["tutor-intro", "2. Tutor introduction", "Meet Kiro through small tasks"],
+    ["onboarding", "3. Onboarding", "Goal, level and pace"],
+    ["multiple-choice", "4. Multiple choice", "Check, hint, retry and review"],
+    ["drag-and-drop", "5. Drag and drop", "Sort items into groups"],
+    ["match-pairs", "6. Match the pairs", "Join partners with lines"],
+    ["fill-blank", "7. Fill in the blank", "Word tiles or typing"],
+    ["true-false", "8. True or false", "Swipe or tap"],
+    ["arrange-order", "9. Arrange in order", "Watch your order play out"],
+    ["flashcards", "10. Flashcards", "Flip and repeat"],
+    ["scenario", "11. Scenario challenge", "Branching choices"],
+    ["spot-mistake", "12. Spot the mistake", "Find it, then fix it"],
+    ["knowledge-check", "13. Knowledge check", "Mixed, optionally timed"],
+  ];
+  document.getElementById("grid").innerHTML = list.map(([file, name, note]) => `<a class="tile" href="templates/${file.includes("?") ? file : file + ".html"}"><b>${name}</b><small>${note}</small></a>`).join("");
+</script>
+</body>
+</html>

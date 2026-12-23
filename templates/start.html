@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinkerlume</title>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../shared/css/theme.css">
+<link rel="stylesheet" href="../shared/css/components.css">
+<link rel="stylesheet" href="../shared/css/animations.css">
+<link rel="stylesheet" href="../shared/css/flow.css">
+<link rel="stylesheet" href="../shared/css/start.css">
+<script src="../shared/js/theme.js"></script>
+<link rel="stylesheet" href="../shared/css/skin.css">
+<script src="../assets/icons.js"></script>
+</head>
+<body>
+<div class="brand">⬢ Tinkerlume</div>
+<main class="start">
+  <section class="enter">
+    <h1>Learn by <em>doing</em>, one little light at a time</h1>
+    <p class="muted">Short puzzles, friendly hints and a guide who stays beside you.</p>
+    <div class="peeks">
+      <div class="peek" tabindex="0">🧩<b>Puzzles</b><small>Drag, match and order your way through.</small></div>
+      <div class="peek" tabindex="0">💻<b>Coding</b><small>Build programs one block at a time.</small></div>
+      <div class="peek" tabindex="0">🗺️<b>Trails</b><small>Follow a path and watch it light up.</small></div>
+    </div>
+  </section>
+  <section class="auth" aria-label="Log in or sign up">
+    <div class="guide tutor" data-state="idle"><div class="tutor-fig"></div></div>
+    <p class="talk" aria-live="polite"></p>
+    <p class="tagline">Your learning companion, every step of the way.</p>
+    <div class="tabs">
+      <button type="button" data-mode="login" aria-pressed="true">Log in</button>
+      <button type="button" data-mode="signup" aria-pressed="false">Sign up</button>
+    </div>
+    <form class="form" novalidate>
+      <div id="nickRow" hidden><label for="nick">What should I call you?</label><input id="nick" maxlength="20" autocomplete="off"><p class="err" id="nick-err"></p></div>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><p class="err" id="email-err"></p>
+      <label for="password">Password</label><div class="box"><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"><button type="button" class="eye" aria-pressed="false">Show</button></div><p class="err" id="password-err"></p>
+      <button class="btn" id="go" type="submit">Log in</button>
+    </form>
+    <div class="or">or</div>
+    <a class="btn ghost" href="onboarding.html">Look around first</a>
+    <p class="demo-note">Demo only: nothing you type is sent or saved.</p>
+  </section>
+</main>
+<script src="../shared/js/ui.js"></script>
+<script src="../shared/js/tutor.js"></script>
+<script src="../shared/js/templates/start.js"></script>
+</body>
+</html>
