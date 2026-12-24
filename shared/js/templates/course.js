@@ -7,7 +7,7 @@
   document.body.insertAdjacentHTML("afterbegin", `<nav class="nav"><a href="home.html">← Home</a><a href="../index.html">Java topics</a></nav>
     <main class="page enter" style="--accent:${course.subject.color}">
       <section class="hero"><div class="preview">${Art[course.art]}</div><h1>${UI.esc(course.title)}</h1><p class="muted">${UI.esc(course.subject.name)} · ${UI.esc(course.summary)} · ${course.lessons.length} lessons</p></section>
-      <ol class="path">${course.lessons.map((name, i) => `<li style="--x:${[0, -60, 0, 60][i % 4]}px"><button type="button" class="node ${done.includes(i) ? "done" : i === current ? "current" : ""}" aria-pressed="false" data-i="${i}"><i>${done.includes(i) ? "✓" : i === current ? "★" : ""}</i>${UI.esc(name)}</button></li>`).join("")}</ol>
+      <ol class="path">${course.lessons.map((name, i) => `${(course.units || []).filter(([, at]) => at === i).map(([unit]) => `<li class="unit"><h2>${UI.esc(unit)}</h2></li>`).join("")}<li style="--x:${[0, -60, 0, 60][i % 4]}px"><button type="button" class="node ${done.includes(i) ? "done" : i === current ? "current" : ""}" aria-pressed="false" data-i="${i}"><i>${done.includes(i) ? "✓" : i === current ? "★" : ""}</i>${UI.esc(name)}</button></li>`).join("")}</ol>
       <div class="start-bar" aria-live="polite"><h2></h2><a class="btn">Start</a></div></main>`);
   const bar = document.querySelector(".start-bar"), nodes = [...document.querySelectorAll(".node")];
   function select(i) {

@@ -11,24 +11,80 @@
 <link rel="stylesheet" href="shared/css/flow.css">
 <script src="shared/js/theme.js"></script>
 <style>
-  main{max-width:960px;margin:0 auto;padding:32px 20px 60px}
-  header{display:flex;gap:18px;align-items:center}
-  header .tutor{position:static;transform:none}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:24px}
-  .tile{display:block;text-decoration:none;background:var(--surface);border:3px solid var(--line);border-radius:var(--radius);padding:18px;transition:transform .35s var(--spring),border-color .2s,box-shadow .3s}
-  a.tile:hover{transform:translateY(-6px);border-color:var(--action);box-shadow:var(--shadow)}
-  .tile b{display:block;font-size:1.1rem}
-  .tile small{color:var(--muted)}
-  .tile.soon{border-style:dashed;background:transparent;opacity:.65}
+  main{max-width:980px;margin:0 auto;padding:30px 20px 70px;text-align:center}
+  .greet{display:flex;gap:18px;align-items:center;justify-content:center;text-align:left}
+  .greet .tutor{position:static;transform:none}
+  .greet h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}
+  .greet p{margin:4px 0 0}
+  .progress{max-width:420px;height:10px;margin:22px auto 8px;border-radius:10px;background:var(--line);overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok-bright);border-radius:10px;transition:width 1s var(--ease)}
+  .go{margin-top:14px;text-decoration:none}
+  .picks.topics{max-width:none;margin:36px auto 0;gap:18px}
+  .unit-name{flex:0 0 100%;margin:22px 0 0;font-size:1.25rem}
+  .topics .pick{flex:0 0 210px;text-decoration:none;color:inherit;animation:rise .45s var(--ease) both;animation-delay:calc(var(--n)*.05s)}
+  .topics .stand{min-height:210px}
+  .topics .sign{display:grid;place-items:center;width:104px;height:72px;border-radius:16px;background:var(--surface);color:var(--c);font:800 1.35rem ui-monospace,Menlo,monospace;box-shadow:0 8px 18px rgba(40,24,100,.1);transition:transform .45s var(--spring),background .3s,color .3s}
+  .topics .pick:is(:hover,:focus-visible) .sign{background:var(--c);color:#fff;transform:translateY(-6px) scale(1.1) rotate(-6deg)}
+  .topics .done .stand::after,.topics .next .stand::after{position:absolute;right:10px;top:10px;z-index:1;border-radius:20px;background:var(--c);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px}
+  .topics .done .stand::after{content:"✓ Done";background:var(--ok)}
+  .topics .next .stand::after{content:"Up next"}
+  .topics .next .stand{box-shadow:inset 0 0 0 3px var(--c)}
+  @media (max-width:640px){.topics .pick{flex:0 0 calc(50% - 9px)}.topics .stand{min-height:180px}}
+  /* opening screen */
+  .top{display:flex;align-items:center;gap:20px;max-width:940px;margin:16px auto 0;padding:10px 12px 10px 24px;background:var(--surface);border:1px solid var(--line);border-radius:99px;box-shadow:var(--shadow)}
+  .top b{font-size:1.15rem;margin-right:auto}
+  .top a{color:var(--muted);font-weight:600;text-decoration:none}
+  .top a.login{color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 18px}
+  .opening{text-align:center;padding:26px 20px 0}
+  .opening .tutor{position:static;transform:none;display:flex;justify-content:center}
+  .opening h1{margin:6px auto 12px;max-width:760px;font-size:clamp(2.1rem,5.6vw,3.6rem);line-height:1.08;letter-spacing:-.02em}
+  .opening h1 em{font-style:normal;background:linear-gradient(100deg,#f08c1f,#e2494f,#7c4dff,#0b96a8);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 7s ease-in-out infinite alternate}
+  @keyframes hue{to{background-position:100% 0}}
+  .opening p{max-width:520px;margin:0 auto}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:24px 0 0}
+  .cta .btn{text-decoration:none;padding:15px 34px;min-width:200px}
+  /* the rolling belt of little puzzles */
+  .belt{overflow:hidden;padding:54px 0 62px;margin-top:6px;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  .belt>div{display:flex;width:max-content;animation:roll 46s linear infinite}
+  .belt:hover>div,.belt:focus-within>div{animation-play-state:paused}
+  @keyframes roll{to{transform:translateX(-50%)}}
+  .demo-card{--c:#f08c1f;flex:0 0 206px;height:236px;margin-right:22px;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;background:var(--surface);box-shadow:0 18px 34px -14px rgba(40,24,100,.34);text-decoration:none;color:var(--ink);text-align:left;
+    transform:perspective(800px) rotateY(-16deg) rotate(4deg);transition:transform .45s var(--spring-soft),box-shadow .3s}
+  .demo-card:nth-child(4n+2){--c:#7c4dff}.demo-card:nth-child(4n+3){--c:#0b96a8}.demo-card:nth-child(4n+4){--c:#e2494f}
+  .demo-card:nth-child(even){margin-top:24px}
+  .demo-card:hover,.demo-card:focus-visible{transform:perspective(800px) rotateY(0) rotate(0) translateY(-18px) scale(1.07);box-shadow:0 0 0 3px var(--c),0 26px 40px -16px var(--c)}
+  .demo-card>strong{font-size:.95rem}
+  .demo-card>small{margin-top:auto;color:var(--c);font-weight:700}
+  .demo-card pre{margin:0;padding:10px 12px;border-radius:12px;background:var(--ink);color:#fff;font:600 11.5px/1.8 ui-monospace,Menlo,monospace}
+  .demo-card .keys{display:flex;gap:8px;justify-content:center}
+  .demo-card .key{min-width:40px;padding:6px 8px;border-radius:10px;text-align:center;font:700 .85rem ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--c) 13%,var(--surface))}
+  .demo-card .key.lit{animation:lit 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+  @keyframes lit{25%,45%{background:var(--c);color:#fff;transform:translateY(-4px)}}
+  .demo-card .track{position:relative;height:8px;margin:16px 6px;border-radius:8px;background:var(--line)}
+  .demo-card .track i{position:absolute;top:-7px;left:0;width:22px;height:22px;border-radius:50%;background:var(--c);animation:slide-dot 3s ease-in-out infinite alternate}
+  @keyframes slide-dot{to{left:calc(100% - 22px)}}
+  .topics-head{margin:0 0 4px;font-size:clamp(1.5rem,4vw,2.2rem)}
+  @media (prefers-reduced-motion:reduce){.belt>div{animation:none}.belt{overflow-x:auto}}
+  @media (max-width:640px){.top a:not(.login){display:none}}
 </style>
 <link rel="stylesheet" href="shared/css/skin.css">
 <script src="assets/icons.js"></script>
 </head>
 <body>
-<main>
-  <header><div class="tutor" data-state="idle"><div class="tutor-fig" id="fig"></div></div>
-    <div><h1>Tinkerlume</h1><p class="muted">Java, one topic at a time.</p></div></header>
-  <div class="grid enter" id="grid"></div>
+<nav class="top"><b>⬢ Tinkerlume</b><a href="#topics">Java topics</a><a href="templates.html">Templates</a><a class="login" href="templates/start.html">Log in</a></nav>
+<header class="opening">
+  <div class="tutor" data-state="wave"><div class="tutor-fig" id="fig"></div></div>
+  <h1>Learn Java by <em>playing with it</em></h1>
+  <p class="muted">Kiro walks you through small puzzles. Guess, drag, slide and watch your code run.</p>
+  <div class="cta"><a class="btn" href="templates/onboarding.html">Get started</a><a class="btn ghost" href="templates/start.html">I have an account</a></div>
+</header>
+<section class="belt" aria-label="A peek at the puzzles"><div id="belt"></div></section>
+<main id="topics">
+  <h2 class="topics-head">Which Java topic today?</h2>
+  <p class="muted" id="status"></p>
+  <div class="progress" role="progressbar" aria-label="Lessons finished" aria-valuemin="0" aria-valuemax="37"><i></i></div>
+  <a class="btn go" id="go"></a>
+  <nav class="picks topics" id="grid" aria-label="Java topics"></nav>
 </main>
 <script src="shared/js/tutor.js"></script>
 <script src="data/catalog.js"></script>
@@ -36,9 +92,35 @@
   document.getElementById("fig").innerHTML = Tutor.SVG;
   const course = CATALOG.flatMap((s) => s.courses).find((c) => c.id === "java");
   let done = [];
-  try { done = JSON.parse(localStorage.getItem("ilt:done:java")) || []; } catch { /* no saved progress */ }
-  document.getElementById("grid").innerHTML = course.lessons.map((name, i) =>
-    `<a class="tile" href="templates/lesson.html?c=java&l=${i}"><b>${i + 1}. ${name}</b><small>${done.includes(i) ? "✓ Completed" : "Start lesson"}</small></a>`).join("");
+  try { done = (JSON.parse(localStorage.getItem("ilt:done:java")) || []).filter((i) => i < course.lessons.length); } catch { /* no saved progress */ }
+  const total = course.lessons.length, next = course.lessons.findIndex((_, i) => !done.includes(i));
+  const href = (i) => `templates/lesson.html?c=java&l=${i}`;
+  const box = (name, i) => `<a class="pick${done.includes(i) ? " done" : i === next ? " next" : ""}" style="--n:${i - unitStart(i)}" href="${href(i)}"><span class="stand"><span class="sign" aria-hidden="true">${course.about[i][0].replace(/"/g, "&quot;")}</span><strong>${i + 1}. ${name}</strong><small>${course.about[i][1]}</small></span></a>`;
+  const unitStart = (i) => Math.max(...course.units.map(([, at]) => at).filter((at) => at <= i));
+  document.getElementById("grid").innerHTML = course.units.map(([unit, at], u) => {
+    const end = u + 1 < course.units.length ? course.units[u + 1][1] : total;
+    return `<h3 class="unit-name">${unit}</h3>` + course.lessons.slice(at, end).map((name, k) => box(name, at + k)).join("");
+  }).join("");
+  document.getElementById("status").textContent = done.length ? `${done.length} of ${total} lessons done. Keep going!` : `${total} short lessons. Start anywhere you like.`;
+  const go = document.getElementById("go");
+  go.href = href(Math.max(next, 0));
+  go.textContent = next < 0 ? "Practise again" : done.length ? `Continue with lesson ${next + 1}` : "Start lesson 1";
+  document.querySelector(".progress").setAttribute("aria-valuenow", done.length);
+  // little moving puzzles: [title, picture, lesson]
+  const keys = (list, lit) => `<span class="keys">${list.map((k, i) => `<span class="key${lit === "all" || lit === i ? " lit" : ""}" style="--d:${lit === "all" ? i * 0.4 : 0}s">${k}</span>`).join("")}</span>`;
+  const peeks = [
+    ["What will it show?", "<pre>println(2 + 3);</pre>" + keys(["23", "5"], 1), 1],
+    ["Fill the box", "<pre>int age = ___;</pre>" + keys(["7", "20", "9"], 1), 2],
+    ["Go round again", "<pre>for (int i = 0;\n  i &lt; 3; i++)</pre>" + keys(["0", "1", "2"], "all"), 8],
+    ["True or false?", "<pre>7 &gt; 3</pre>" + keys(["true", "false"], 0), 6],
+    ["Pick from the row", '<pre>pets[1]</pre>' + keys(["cat", "dog", "fish"], 1), 10],
+    ["Slide to win", '<pre>if (stars &gt; 7)\n  "Gold"</pre><span class="track"><i></i></span>', 7],
+    ["Change the value", "<pre>x = 5;\nx += 2;</pre>" + keys(["5", "7"], 1), 3],
+    ["Call a method", "<pre>static int add(\n  int a, int b)</pre>" + keys(["add(4, 5)", "9"], "all"), 11],
+  ];
+  const card = ([title, picture, lesson], copy) => `<a class="demo-card" href="${href(lesson)}"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}><strong>${title}</strong>${picture}<small>Try it →</small></a>`;
+  document.getElementById("belt").innerHTML = peeks.map((p) => card(p)).join("") + peeks.map((p) => card(p, true)).join("");
+  requestAnimationFrame(() => (document.querySelector(".progress i").style.width = `${(done.length / total) * 100}%`));
 </script>
 </body>
 </html>

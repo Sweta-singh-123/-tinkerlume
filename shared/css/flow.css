@@ -225,3 +225,21 @@
 .sheet.later{transform:translateY(calc(-42px - var(--i)*14px)) scale(calc(.97 - var(--i)*.045))}
 .pick.stack:is(:hover,:focus-visible) .sheet.later{transform:translateY(calc(var(--i)*-53px)) scale(calc(1 - var(--i)*.015))}
 .pick.stack:is(:hover,:focus-visible) .sheet.now{transform:translateY(-53px) scale(.985)}
+.path .unit{list-style:none;width:100%;text-align:center;margin:18px 0 0}.unit h2{margin:0;font-size:1.2rem}
+/* hands-on question types */
+.robot{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin:14px 0}.robot>div:last-child{flex:1;min-width:200px}
+.field{display:grid;gap:6px}.cell{width:54px;height:54px;border-radius:14px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:1.6rem;color:#f0a81f}
+.cell.wall{background:var(--ink);border-color:var(--ink)}.bot{font-style:normal;color:#7c4dff;transition:transform .25s}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border:2px dashed var(--line);border-radius:16px}
+.tray.tall{flex-direction:column;align-items:stretch;min-height:130px;flex:1}
+.tray.right,.codeline.right,.box.right input,.bead.right{border-color:#1f9d6b;box-shadow:0 0 0 3px #1f9d6b55}
+.tray.wrong,.codeline.wrong,.box.wrong input,.bead.wrong{border-color:#d9822b;box-shadow:0 0 0 3px #d9822b55}
+.boxes{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.box{display:flex;flex-direction:column;gap:6px;text-align:center;font-weight:700}
+.box input{width:110px;padding:12px;text-align:center;font:700 1.3rem ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.tapcode{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.codeline{text-align:left;white-space:pre;overflow-x:auto;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 .95rem ui-monospace,Menlo,monospace;cursor:pointer}
+.codeline[aria-pressed="true"]{border-color:#7c4dff;background:#7c4dff1c}
+.builder{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}.builder .screen{min-width:160px}
+.beads{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.bead{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.3rem ui-monospace,Menlo,monospace;cursor:pointer}
+.bead[aria-pressed="true"]{background:var(--ink);color:var(--surface);transform:translateY(-6px)}

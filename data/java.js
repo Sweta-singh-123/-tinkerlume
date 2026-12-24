@@ -1,4 +1,4 @@
-/* Java Basics course. One entry per lesson, in the same order as the catalog.
+/* Java course, lessons 1-12 (13-36 are in java-more.js). One entry per lesson, in the same order as the catalog.
    Round types: explain, watch, cards (teach) · run, slider, choice, truefalse, blank, order,
    match, dragdrop, mistake (ask). A round with exam:true is a skill check. */
 window.JAVA = { lessons: [
@@ -47,15 +47,36 @@ window.JAVA = { lessons: [
     { type: "run", exam: true, prompt: "Skill check: what will it show?", lines: ["int boxes = 23 / 4;", "System.out.println(boxes);"], options: ["5", "3", "6"], goal: "5", why: "23 / 4 is 5 and a bit; the bit is dropped." },
   ] },
 
-  /* 5. Working with words */
+  /* 5. Working with words: explain a little, try it, then check yourself */
   { rounds: [
-    { type: "watch", title: "Joining text", say: "Plus can glue words together.", text: "When one side is text, + joins instead of adding.", lines: ["String name = \"Kiro\";", "System.out.println(\"Hi \" + name);", "System.out.println(name.length());"] },
-    { type: "run", prompt: "Guess the output", lines: ["System.out.println(\"1\" + 2);"], options: ["3", "12", "\"1\"2"], goal: "12", hint: "\"1\" is text, not a number.", why: "Text + number joins them." },
-    { type: "run", prompt: "Make it show Good day", lines: ["String word = \"day\";", "System.out.println(___ + \" \" + ___);"], bank: ["\"Good\"", "word", "\"word\"", "day"], answer: ["\"Good\"", "word"], goal: "Good day", hint: "A variable name has no quotes.", why: "word holds day; \"word\" would show the word itself." },
-    { type: "choice", prompt: "What does this give?", code: ["\"Java\".length()"], options: [{ label: "3" }, { label: "4" }, { label: "\"Java\"" }], answer: 1, hint: "Count the letters.", why: "J, a, v, a: four characters." },
-    { type: "run", prompt: "Shout it", lines: ["String cheer = \"yes\";", "System.out.println(cheer.toUpperCase());"], options: ["yes", "Yes", "YES"], goal: "YES", hint: "Upper case means capitals.", why: "toUpperCase() makes every letter a capital." },
-    { type: "mistake", prompt: "Spot the mistake", parts: ["String city = 'Pune';", "int visits = 2;", "System.out.println(city);"], wrong: 0, fixes: ["String city = Pune;", "String city = \"Pune\";", "string city = \"Pune\";"], fix: 1, hint: "Java text uses double quotes.", why: "Single quotes are for one character only." },
-    { type: "blank", mono: true, exam: true, prompt: "Skill check: join a greeting", text: "___ who = \"Sam\";\nSystem.out.println(\"Hey \" ___ who);", answers: ["String", "+"], bank: ["int", "String", "+", "&"], why: "String holds text and + joins it." },
+    /* Part 1: what a String is */
+    { type: "explain", title: "How does your phone remember your name?", text: "Your name, a message, a password: they are all text. Java calls a piece of text a String. Think of beads on a thread: each letter is one bead, kept in order.", visual: `<div style="display:flex;gap:8px;justify-content:center;margin:14px 0">${["J", "a", "v", "a"].map((c) => `<span style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--surface);font:700 1.3rem ui-monospace,Menlo,monospace">${c}</span>`).join("")}</div>` },
+    { type: "explain", title: "Put text inside double quotes", text: "The quotes tell Java: these are words to keep exactly as they are. The quotes are not shown on the screen.", code: ["String pet = \"Tommy\";", "// String  = the kind of thing: text", "// pet     = the name of the box", "// \"Tommy\" = what is inside"] },
+    { type: "watch", title: "Watch a String", say: "Look at the box fill up.", text: "Java puts the text in a box, then shows what is inside.", lines: ["String pet = \"Tommy\";", "System.out.println(pet);"] },
+    { type: "choice", prompt: "Which one is a String?", options: [{ label: "\"apple\"" }, { label: "apple" }, { label: "25" }], answer: 0, hint: "Look for the double quotes.", why: "Only \"apple\" has double quotes. Without them Java thinks apple is the name of a box." },
+    { type: "truefalse", prompt: "True or false?", statement: "\"100\" with quotes is text, not a number.", answer: true, hint: "What do quotes mean?", why: "Anything inside double quotes is a String, even digits." },
+    { type: "dragdrop", prompt: "Sort them: text or number?", zones: [{ id: "s", label: "String (text)" }, { id: "i", label: "int (number)" }], items: [{ label: "\"hello\"", zone: "s" }, { label: "25", zone: "i" }, { label: "\"25\"", zone: "s" }, { label: "7", zone: "i" }], hint: "Quotes mean text.", why: "\"25\" is text because of its quotes; 25 is a number." },
+    { type: "mistake", prompt: "One line is wrong. Find it.", parts: ["String city = 'Pune';", "int visits = 2;", "System.out.println(city);"], wrong: 0, fixes: ["String city = Pune;", "String city = \"Pune\";", "string city = \"Pune\";"], fix: 1, hint: "Look at the quotes.", why: "A String needs double quotes, and String starts with a capital S." },
+
+    /* Part 2: doing things with Strings */
+    { type: "explain", title: "Halfway! Now join words", text: "Well done, you know what a String is. Rest here if you like. Next: + glues two pieces of text together. It does not add a space for you.", code: ["\"Sun\" + \"flower\"      // Sunflower", "\"Good\" + \" \" + \"day\"  // Good day"] },
+    { type: "watch", title: "Watch the glue", say: "Notice the space inside \"Hi \".", text: "The space is inside the quotes, so it is kept.", lines: ["String name = \"Asha\";", "System.out.println(\"Hi \" + name);"] },
+    { type: "run", prompt: "Guess: what appears on screen?", lines: ["System.out.println(\"1\" + 2);"], options: ["3", "12", "\"1\"2"], goal: "12", hint: "\"1\" is text, not a number.", why: "When one side is text, + glues instead of adding." },
+    { type: "run", prompt: "Make the screen say Good day", lines: ["String word = \"day\";", "System.out.println(___ + \" \" + ___);"], bank: ["\"Good\"", "word", "\"word\"", "day"], answer: ["\"Good\"", "word"], goal: "Good day", hint: "A box name has no quotes.", why: "word opens the box and gives day. \"word\" would show the letters w, o, r, d." },
+    { type: "explain", title: "Ask a String questions", text: "A String can do things for you. Write a dot after it and ask.", code: ["String word = \"Java\";", "word.length()       // 4, how many letters", "word.toUpperCase()  // JAVA", "word.toLowerCase()  // java"] },
+    { type: "choice", prompt: "What will it show?", code: ["System.out.println(\"Hi you\".length());"], options: [{ label: "5" }, { label: "6" }, { label: "2" }], answer: 1, hint: "A space counts too.", why: "H, i, space, y, o, u: six characters." },
+    { type: "slider", prompt: "Slide to make the word 6 letters long", label: "letters added", lines: ["String word = \"go\";", "for (int i = 0; i < {n}; i++) {", "  word = word + \"o\";", "}", "System.out.println(word.length());"], min: 0, max: 8, start: 1, answer: 4, goal: "6", hint: "go already has 2 letters.", why: "2 letters and 4 more make 6." },
+    { type: "match", prompt: "Match each one with its result", pairs: [{ left: "\"cat\".length()", right: "3" }, { left: "\"cat\".toUpperCase()", right: "CAT" }, { left: "\"CAT\".toLowerCase()", right: "cat" }, { left: "\"ca\" + \"t\" + 1", right: "cat1" }], hint: "Read the word after the dot.", why: "length counts, the others change the letters, and + glues." },
+    { type: "order", prompt: "Put the lines in order to show 9", items: ["String word = \"sun\";", "word = word + \"flower\";", "int size = word.length();", "System.out.println(size);"], hint: "Make the word before you count it.", why: "sun becomes sunflower, which has 9 letters." },
+    { type: "cards", title: "Quick recap", say: "Say the answer in your head, then tap.", cards: [["String", "a piece of text"], ["\" \"", "holds the text"], ["+", "glues text together"], ["length()", "counts the characters"]] },
+
+    /* Check yourself: no hints */
+    { type: "explain", title: "Did you get it?", text: "Five questions, no hints. Missing one is fine: it shows you what to look at again." },
+    { type: "blank", mono: true, exam: true, prompt: "Skill check 1: save a colour", text: "___ colour = ___;", answers: ["String", "\"red\""], bank: ["int", "String", "\"red\"", "red"], why: "Text uses String and double quotes." },
+    { type: "choice", exam: true, prompt: "Skill check 2: what will it show?", code: ["System.out.println(\"5\" + \"5\");"], options: [{ label: "10" }, { label: "55" }, { label: "5" }], answer: 1, why: "Two texts are glued, not added." },
+    { type: "choice", exam: true, prompt: "Skill check 3: what will it show?", code: ["String a = \"Tea\";", "System.out.println(a.toUpperCase() + a.length());"], options: [{ label: "TEA3" }, { label: "Tea3" }, { label: "TEA" }], answer: 0, why: "Capitals first, then the number of letters is glued on." },
+    { type: "run", exam: true, prompt: "Skill check 4: make it say I love Java", lines: ["String what = \"Java\";", "System.out.println(___ + ___);"], bank: ["\"I love \"", "\"I love\"", "what", "\"what\""], answer: ["\"I love \"", "what"], goal: "I love Java", why: "The space belongs inside the quotes, and what has no quotes." },
+    { type: "truefalse", exam: true, prompt: "Skill check 5: true or false?", statement: "\"My dog\".length() is 5.", answer: false, why: "The space counts too, so it is 6." },
   ] },
 
   /* 6. True or false */
@@ -124,7 +145,7 @@ window.JAVA = { lessons: [
     { type: "run", exam: true, prompt: "Skill check: what will it show?", lines: ["static int area(int w, int h) {", "  return w * h;", "}", "System.out.println(area(3, 5));"], options: ["8", "15", "35"], goal: "15", why: "3 * 5 is 15." },
   ] },
 
-  /* 12. Final challenge: everything together */
+  /* 12. Basics challenge: everything so far */
   { rounds: [
     { type: "cards", title: "Warm up", say: "Flip through before the challenge.", cards: [["int", "a whole number"], ["String", "text"], ["if", "run only when true"], ["for", "repeat a set number of times"], ["array", "a row of boxes"], ["return", "hand back a result"]] },
     { type: "choice", prompt: "A café counts 3 orders, then 2 more. Which code keeps the total?", options: [{ label: "int orders = 3; orders += 2;" }, { label: "int orders = 3; orders = 2;" }, { label: "orders = 3 + 2" }], answer: 0, hint: "Add to what is already there.", why: "+= keeps the old value and adds to it." },

@@ -16,7 +16,7 @@ All 13 templates are built, plus a start flow (`templates/home.html`) and a full
 
 ## Java course
 `index.html` lists the Java topics; `templates.html` lists every reusable template.
-`templates/course.html?c=java` has 12 lessons (84 screens) in `data/java.js`. Screens that teach: explain,
+`templates/course.html?c=java` has 37 lessons in `data/java.js`, `data/java-more.js` and `data/java-play.js`. Screens that teach: explain,
 watch (code that runs), cards. Questions: run (predict or drag blocks), slider, choice, truefalse, blank,
 order, match, dragdrop, mistake. `shared/js/java-mini.js` runs the beginner Java shown in lessons; it is not
 a full Java compiler. Other languages are marked "Soon" in onboarding.

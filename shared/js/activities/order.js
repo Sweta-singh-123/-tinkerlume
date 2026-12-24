@@ -33,7 +33,7 @@ Engine.types.order = (q, area, api) => {
   const clean = () => { rows.forEach((r) => r.classList.remove("right", "wrong", "glow")); api.changed(); };
   Engine.shuffle(rows.length).forEach((i) => list.appendChild(rows[i]));
   const current = () => [...list.children];
-  const good = (r, k) => +r.dataset.i === k;
+  const good = (r, k) => q.items[+r.dataset.i] === q.items[k]; // identical lines can swap places
   return {
     filled: () => true,
     check: () => current().every(good),

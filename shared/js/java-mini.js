@@ -3,7 +3,7 @@
    static methods with return, System.out.println/print, .length and .toUpperCase().
    JavaMini.run(lines) -> { steps: [{line, vars, out}], output, error, errorLine } */
 (function (root) {
-  const TYPES = ["int", "String", "boolean", "void"];
+  const TYPES = ["int", "String", "boolean", "void", "ArrayList"];
   const PREC = [["||"], ["&&"], ["==", "!="], ["<", ">", "<=", ">="], ["+", "-"], ["*", "/", "%"]];
 
   function lex(lines) {
@@ -28,19 +28,27 @@
     const name = () => { const t = next(); if (!/^[A-Za-z_]\w*$/.test(t)) fail(`expected a name, found ${t}`); return t; };
     const list = (close) => { const a = []; if (!eat(close)) { do a.push(expr()); while (eat(",")); need(close); } return a; };
 
-    function expr(level = 0) {
+    function expr() {
+      const a = binary(0);
+      if (!eat("?")) return a;
+      const yes = expr(); need(":");
+      return { k: "pick", a, yes, no: expr() };
+    }
+    function binary(level) {
       if (level === PREC.length) return unary();
-      let a = expr(level + 1);
-      while (PREC[level].includes(peek())) { const op = next(); a = { k: "bin", op, a, b: expr(level + 1) }; }
+      let a = binary(level + 1);
+      while (PREC[level].includes(peek())) { const op = next(); a = { k: "bin", op, a, b: binary(level + 1) }; }
       return a;
     }
+    const generics = () => { if (eat("<")) while (next() !== ">"); };
+    const brackets = () => { while (eat("[")) need("]"); };
     function unary() {
       if (eat("!")) return { k: "not", a: unary() };
       if (eat("-")) return { k: "neg", a: unary() };
       let a = primary();
       for (;;) {
         if (eat("[")) { a = { k: "at", a, i: expr() }; need("]"); }
-        else if (eat(".")) { const prop = name(); if (eat("(")) { need(")"); } a = { k: "prop", a, prop }; }
+        else if (eat(".")) { const prop = name(); a = { k: "prop", a, prop, args: eat("(") ? list(")") : [] }; }
         else return a;
       }
     }
@@ -51,6 +59,7 @@
       if (t === "true" || t === "false") return { k: "lit", v: t === "true" };
       if (t === "(") { const e = expr(); need(")"); return e; }
       if (t === "{") return { k: "array", items: list("}") };
+      if (t === "new") { if (name() !== "ArrayList") fail("only ArrayList can be built here"); generics(); need("("); need(")"); return { k: "list" }; }
       if (!/^[A-Za-z_]\w*$/.test(t)) fail(`unexpected ${t}`);
       if (eat("(")) return { k: "call", name: t, args: list(")") };
       return { k: "var", name: t };
@@ -66,12 +75,13 @@
         return { k: "print", value, newline: fn === "println", line };
       }
       if (TYPES.includes(peek())) {
-        next(); if (eat("[")) need("]");
+        next(); generics(); brackets();
         const n = name();
         return { k: "set", declare: true, name: n, value: eat("=") ? expr() : null, line };
       }
       const n = name();
       if (eat("(")) return { k: "do", value: { k: "call", name: n, args: list(")") }, line };
+      if (eat(".")) { const prop = name(); need("("); return { k: "do", value: { k: "prop", a: { k: "var", name: n }, prop, args: list(")") }, line }; }
       let index = null;
       if (eat("[")) { index = expr(); need("]"); }
       const op = next();
@@ -88,8 +98,14 @@
         return { k: "if", test, then, other: eat("else") ? statement() : null, line };
       }
       if (eat("while")) { need("("); const test = expr(); need(")"); return { k: "loop", test, body: statement(), line }; }
+      if (eat("break")) { need(";"); return { k: "jump", jump: "break", line }; }
+      if (eat("continue")) { need(";"); return { k: "jump", jump: "continue", line }; }
       if (eat("for")) {
-        need("("); const init = simple(); need(";"); const test = expr(); need(";"); const step = simple(); need(")");
+        need("(");
+        const at = i; next(); brackets();
+        if (peek(1) === ":") { const n = name(); need(":"); const over = expr(); need(")"); return { k: "each", name: n, over, body: statement(), line }; }
+        i = at;
+        const init = simple(); need(";"); const test = expr(); need(";"); const step = simple(); need(")");
         return { k: "loop", init, test, step, body: statement(), line };
       }
       if (eat("return")) { const value = peek() === ";" ? null : expr(); need(";"); return { k: "return", value, line }; }
@@ -113,7 +129,7 @@
     const fail = (msg) => { const e = new Error(msg); e.line = line; throw e; };
     try {
       const { main, methods } = parse(lex(lines));
-      const show = (v) => (Array.isArray(v) ? "[array]" : String(v));
+      const show = (v) => (Array.isArray(v) ? (v.isList ? `[${v.join(", ")}]` : "[array]") : String(v));
       const trace = (vars) => {
         if (++count > 200) fail("the loop never stops");
         const snap = {};
@@ -131,11 +147,30 @@
           const a = value(e.a, vars), k = value(e.i, vars);
           return k >= 0 && k < a.length ? a[k] : fail(`there is no position ${k}`);
         }
+        if (e.k === "list") { const a = []; a.isList = true; return a; }
+        if (e.k === "pick") return value(e.a, vars) ? value(e.yes, vars) : value(e.no, vars);
         if (e.k === "prop") {
-          const a = value(e.a, vars);
-          if (e.prop === "length") return a.length;
-          if (e.prop === "toUpperCase") return String(a).toUpperCase();
-          return fail(`unknown ${e.prop}`);
+          const x = e.args.map((arg) => value(arg, vars));
+          const a = value(e.a, vars), p = e.prop;
+          const inside = (k) => (k >= 0 && k < a.length ? k : fail(`there is no position ${k}`));
+          if (p === "length") return a.length;
+          if (Array.isArray(a)) {
+            if (p === "size") return a.length;
+            if (p === "add") { x.length > 1 ? a.splice(x[0], 0, x[1]) : a.push(x[0]); return true; }
+            if (p === "get") return a[inside(x[0])];
+            if (p === "set") { a[inside(x[0])] = x[1]; return x[1]; }
+            if (p === "remove") return a.splice(inside(x[0]), 1)[0];
+            if (p === "contains") return a.includes(x[0]);
+          } else {
+            if (p === "toUpperCase") return String(a).toUpperCase();
+            if (p === "toLowerCase") return String(a).toLowerCase();
+            if (p === "charAt") return a[inside(x[0])];
+            if (p === "substring") return a.substring(x[0], x[1]);
+            if (p === "indexOf") return a.indexOf(x[0]);
+            if (p === "contains") return a.includes(x[0]);
+            if (p === "equals") return a === x[0];
+          }
+          return fail(`unknown ${p}`);
         }
         if (e.k === "call") {
           const m = Object.prototype.hasOwnProperty.call(methods, e.name) ? methods[e.name] : fail(`there is no method ${e.name}`);
@@ -157,6 +192,17 @@
       function exec(s, vars) { // returns {value} once a return is reached
         line = s.line;
         if (s.k === "block") { for (const x of s.body) { const r = exec(x, vars); if (r) return r; } return null; }
+        if (s.k === "jump") { trace(vars); return { jump: s.jump }; }
+        if (s.k === "each") {
+          for (const item of value(s.over, vars)) {
+            line = s.line; vars[s.name] = item; trace(vars);
+            const r = exec(s.body, vars);
+            if (r && r.jump === "break") break;
+            if (r && !r.jump) return r;
+          }
+          delete vars[s.name];
+          return null;
+        }
         if (s.k === "if") {
           const ok = value(s.test, vars); trace(vars);
           return ok ? exec(s.then, vars) : s.other ? exec(s.other, vars) : null;
@@ -167,7 +213,9 @@
             line = s.line;
             const ok = value(s.test, vars); trace(vars);
             if (!ok) break;
-            const r = exec(s.body, vars); if (r) return r;
+            const r = exec(s.body, vars);
+            if (r && r.jump === "break") break;
+            if (r && !r.jump) return r;
             if (s.step) exec(s.step, vars);
           }
           if (s.init && s.init.declare) delete vars[s.init.name];
